@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Title, Meta } from '@angular/platform-browser';
 import { JsonServerService } from '../../services/json-server';
 import { CartService } from '../../services/cart.service';
 
@@ -51,10 +52,25 @@ export class CreatorComponent implements OnInit {
   constructor(
     private jsonServerService: JsonServerService,
     private cartService: CartService,
-    private router: Router
+    private router: Router,
+    private titleService: Title,
+    private metaService: Meta
   ) {}
 
   ngOnInit(): void {
+    const pageTitle = 'Créateur de Parfum Sur-Mesure Tunisie | Atelier Maison Bonheur';
+    const pageDesc = 'Composez votre parfum personnalisé unique en Tunisie. Choisissez vos notes de tête, de cœur et de fond pour créer votre fragrance signature sur-mesure.';
+    this.titleService.setTitle(pageTitle);
+    this.metaService.updateTag({ name: 'description', content: pageDesc });
+    this.metaService.updateTag({
+      name: 'keywords',
+      content: 'parfum sur mesure tunisie, créer son parfum tunisie, atelier parfum tunisie, parfum personnalisé tunisie, fragrance sur mesure'
+    });
+    this.metaService.updateTag({ property: 'og:title', content: pageTitle });
+    this.metaService.updateTag({ property: 'og:description', content: pageDesc });
+    this.metaService.updateTag({ property: 'og:url', content: 'https://maisonbonheur.tn/creator' });
+    this.metaService.updateTag({ property: 'og:image', content: 'https://maisonbonheur.tn/assets/images/hero_perfume.jpg' });
+
     this.updatePreview();
   }
 

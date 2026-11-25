@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Title, Meta } from '@angular/platform-browser';
 import { CartService } from '../../services/cart.service';
 import { JsonServerService, Perfume, Category } from '../../services/json-server';
 import { environment } from '../../../environments/environment';
@@ -55,10 +56,21 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     private jsonServerService: JsonServerService,
     private cartService: CartService,
-    private router: Router
+    private router: Router,
+    private titleService: Title,
+    private metaService: Meta
   ) {}
 
   ngOnInit() {
+    const pageTitle = 'Maison Bonheur | Parfumerie Fine & Parfums Sur-Mesure en Tunisie';
+    const pageDesc = 'Boutique en ligne de haute parfumerie fine en Tunisie. Parfums orientaux, boisés, floraux, ambrés et création sur-mesure personnalisée. Livraison rapide en Tunisie.';
+    this.titleService.setTitle(pageTitle);
+    this.metaService.updateTag({ name: 'description', content: pageDesc });
+    this.metaService.updateTag({ property: 'og:title', content: pageTitle });
+    this.metaService.updateTag({ property: 'og:description', content: pageDesc });
+    this.metaService.updateTag({ property: 'og:url', content: 'https://maisonbonheur.tn/' });
+    this.metaService.updateTag({ property: 'og:image', content: 'https://maisonbonheur.tn/assets/images/hero_perfume.jpg' });
+
     this.loadData();
     this.startCarousel();
   }
