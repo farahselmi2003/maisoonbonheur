@@ -329,9 +329,74 @@ L'ensemble du tunnel e-commerce recommandé par Google a été codé et validé 
 
 ---
 
-## 12. Preuves d'Implémentation & Analyse des Données Réelles
+## 12. Preuves d'Implémentation & Analyse des Données Réelles (Galerie de Captures Officielles)
 
-### 12.1. Traçabilité des Campagnes Publicitaires (Google Campaign URL Builder)
+L'ensemble des captures d'écran ci-dessous provient des consoles d'administration officielles et des outils d'audit en direct du projet **Maison Bonheur**. Elles attestent de la réalité du déploiement, de la configuration du tracking, des données d'audience réelles et de la conformité SEO.
+
+### 12.1. Audit d'Exploration & Statuts HTTP (Screaming Frog SEO Spider)
+L'exploration par le robot d'audit confirme la prise en compte du domaine de production et la bonne gestion des redirections de sécurité :
+
+![Fig. 01 : Tableau de bord de crawl Screaming Frog SEO Spider](docs/rapport-screenshots/fig01_screaming_frog_dashboard.png)
+*Fig. 01 : Tableau de bord de crawl Screaming Frog SEO Spider sur le domaine de production (0 problème bloquant, temps de réponse serveur rapide < 0,5s).*
+
+![Fig. 02 : Audit des URLs externes et redirection temporaire 307](docs/rapport-screenshots/fig02_screaming_frog_redirect_307.png)
+*Fig. 02 : Audit des URLs externes et gestion du routage de redirection temporaire HTTP 307 lors du crawl.*
+
+---
+
+### 12.2. Configuration du Conteneur Google Tag Manager (GTM)
+Mise en place de l'orchestration centralisée des balises pour piloter les déclencheurs sans retouche continue du code de production :
+
+![Fig. 03 : Conteneur Web Google Tag Manager actif](docs/rapport-screenshots/fig03_gtm_container_dashboard.png)
+*Fig. 03 : Conteneur Web Google Tag Manager `GTM-T4DS8TQG` associé officiellement au domaine `maisonbonheur.netlify.app`.*
+
+---
+
+### 12.3. Console d'Indexation & Performances (Google Search Console)
+Suivi en temps réel de l'état du domaine et des requêtes dans le moteur de recherche Google :
+
+![Fig. 04 : Rapport de performances Google Search Console](docs/rapport-screenshots/fig04_gsc_performance_dashboard.png)
+*Fig. 04 : Rapport de performances Google Search Console (Type de recherche Web, suivi des clics, impressions, CTR et position moyenne sur 24h).*
+
+---
+
+### 12.4. Analyse UX, Comportement & Engagement (Microsoft Clarity)
+Enregistrement des sessions et cartographie de chaleur pour évaluer l'expérience utilisateur et l'ergonomie :
+
+![Fig. 05 : Vue d'ensemble du tableau de bord Microsoft Clarity](docs/rapport-screenshots/fig05_clarity_dashboard_engagement.png)
+*Fig. 05 : Vue d'ensemble Microsoft Clarity : profondeur de défilement (48,75%), durée moyenne de session, 0% de clics de colère (rage clicks), 0% de clics non valides.*
+
+![Fig. 11 : Mesures de rétention et heatmaps Microsoft Clarity](docs/rapport-screenshots/fig11_clarity_heatmaps_and_metrics.png)
+*Fig. 11 : Détail des métriques Clarity : 4 utilisateurs uniques, 75% de nouveaux visiteurs, 0% de défilement excessif, validant la clarté de navigation du site.*
+
+---
+
+### 12.5. Données d'Audience & Suivi du Catalogue (Google Analytics 4)
+Les rapports réels extraits de la console Google Analytics 4 (`G-MED58HKNVS`) démontrent la prise en compte immédiate des titres optimisés et des pages consultées :
+
+![Fig. 06 : Rapport Pages et écrans par titre de page](docs/rapport-screenshots/fig06_ga4_pages_and_screens_titles.png)
+*Fig. 06 : Rapport « Pages et écrans » dans GA4 confirmant l'indexation des titres SEO : Accueil (50 vues), Catalogue Parfums Tunisie (25 vues), Atelier Parfumerie Sur-Mesure (10 vues), Fiches produits Éclat Floral, Délice Fruité et Irresistible.*
+
+![Fig. 07 : Courbe d'évolution du trafic par titre de page](docs/rapport-screenshots/fig07_ga4_views_trend_graph.png)
+*Fig. 07 : Graphique temporel des vues de page démontrant les pics de consultation lors des sessions de test et d'utilisation réelle du catalogue.*
+
+---
+
+### 12.6. Suivi en Temps Réel & Géolocalisation (Google Analytics 4 Temps Réel)
+Preuve formelle de la remontée instantanée des sessions actives localisées en Tunisie :
+
+![Fig. 08 : Session active géolocalisée à Tunis](docs/rapport-screenshots/fig08_ga4_realtime_tunis_map.png)
+*Fig. 08 : Carte en temps réel GA4 localisant précisément l'utilisateur actif à Tunis (Tunisie) avec remontée du titre de page.*
+
+![Fig. 09 : Vue détaillée des pages en cours de consultation](docs/rapport-screenshots/fig09_ga4_realtime_active_pages.png)
+*Fig. 09 : Moniteur temps réel GA4 affichant l'utilisateur actif sur la route racine `/` avec 2 vues d'écran enregistrées dans la minute.*
+
+![Fig. 10 : Vue d'ensemble de la propriété GA4 Maison Bonheur](docs/rapport-screenshots/fig10_ga4_overview_dashboard.png)
+*Fig. 10 : Tableau de bord de synthèse GA4 : 5 utilisateurs actifs, 127 événements enregistrés, suivi en direct et recommandation d'association Google Search Console.*
+
+---
+
+### 12.7. Traçabilité des Campagnes Publicitaires (Google Campaign URL Builder)
 Pour suivre précisément les performances de nos actions de communication :
 - **Campagne Instagram Bio (Réseaux Sociaux) :**  
   `https://maisonbonheurrr.netlify.app/catalog?utm_source=instagram&utm_medium=social&utm_campaign=collection_ete`
@@ -340,7 +405,7 @@ Pour suivre précisément les performances de nos actions de communication :
 - **Campagne Google Ads (Création Sur-Mesure) :**  
   `https://maisonbonheurrr.netlify.app/creator?utm_source=google&utm_medium=cpc&utm_campaign=parfum_personnalise_tn`
 
-### 12.2. Validation des Performances Techniques (Google PageSpeed Insights)
+### 12.8. Validation des Performances Techniques (Google PageSpeed Insights)
 - **Score Desktop :** 98/100 à 100/100 (chargement quasi-instantané du DOM).
 - **Score Mobile :** 88/100 à 92/100 avec des métriques **Core Web Vitals** au vert :
   - *Largest Contentful Paint (LCP) :* < 2,2s.
